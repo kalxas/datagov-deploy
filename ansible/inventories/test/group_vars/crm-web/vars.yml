@@ -1,6 +1,8 @@
 ---
 datagov_service: crm
 
+# TODO: remove variables not prefixed with crm_
+
 # MySQL credentials
 env_db_host: "{{ vault_env_db_host }}"
 env_db_user: "{{ vault_env_db_user }}"
@@ -20,3 +22,18 @@ codeigniter_pre_approved_admins: "{{ vault_codeigniter_pre_approved_admins }}"
 # App
 env_content_protocol: https
 cookie_secure_only: 'TRUE'
+
+crm_db_host: "{{ env_db_host }}"
+crm_db_username: "{{ env_db_user }}"
+crm_db_password: "{{ env_db_pass }}"
+crm_db_name: "{{ env_db_name }}"
+crm_encryption_key: "{{ env_encryption_key }}"
+crm_saml2_admin_password: "{{ saml_admin_pass }}"
+crm_codeigniter_pre_approved_admins: "{{ codeigniter_pre_approved_admins }}"
+crm_cookie_secure: 'TRUE'
+crm_url: https://crm.test.datagov.us
+crm_saml2_debug: 'TRUE'
+crm_saml2_idp_url: "https://{{ saml2_idp_entry }}"
+crm_saml2_sp_certificate_path: "{{ default_tls_host_certificate_filepath }}"
+crm_saml2_sp_private_key_path: "{{ default_tls_host_key_filepath }}"
+crm_saml2_trusted_domains: [crm.test.datagov.us]

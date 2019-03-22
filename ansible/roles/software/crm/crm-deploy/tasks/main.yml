@@ -25,58 +25,63 @@
     version: "{{ project_git_version }}"
     force: true
 
+# Composer does not support umask, so we use shell to ensure that permissions
+# are world readable.
 - name: Composer install CRM
-  composer:
-    command: install
-    arguments: "--ansi --no-dev --no-interaction --optimize-autoloader --no-scripts"
-    working_dir: "{{ project_source_new_code_path }}"
+  shell:
+    command: |
+      umask 022
+      composer install --ansi --no-dev --no-interaction --optimize-autoloader --no-scripts
+    chdir: "{{ project_source_new_code_path }}"
+    creates: "{{ project_source_new_code_path }}/vendor"
   environment:
-        COMPOSER_DISCARD_CHANGES: "true"
+    COMPOSER_DISCARD_CHANGES: "true"
 
-- name: Copying index.php
-  template:
-    src: "index.php"
-    dest: "{{ project_source_new_code_path }}/index.php"
-
-- name: Ensuring config directory exists
-  file:
-    path: "{{ project_source_new_code_path }}/application/config/{{ web_app_env }}"
-    state: directory
-
-- name: Copying config files
-  template:
-    src: "{{ item }}"
-    dest: "{{ project_source_new_code_path }}/application/config/{{ web_app_env }}/{{ item | basename }}"
-  with_fileglob:
-    - ../templates/config/*.php
-
-- name: Copying SAML config files
-  template:
-    src: "{{ item }}"
-    dest: "{{ project_source_new_code_path }}/vendor/simplesamlphp/simplesamlphp/config/{{ item | basename }}"
-  with_fileglob:
-    - ../templates/saml/config/*.php
-
+# SimpleSamlPHP does not have much options for how you specify the IdP
+# metadata. It must be installed into simplesamlphp's directory.
 - name: Copying SAML metadata files
   template:
     src: "saml/metadata/{{ saml2_idp_entry }}/saml20-idp-remote.php"
     dest: "{{ project_source_new_code_path }}/vendor/simplesamlphp/simplesamlphp/metadata/saml20-idp-remote.php"
 
-- name: Fixing SAML (removing nameIdPolicy)
-  replace:
-    dest: "{{ project_source_new_code_path }}/vendor/simplesamlphp/saml2/src/SAML2/AuthnRequest.php"
-    regexp: '\$root->appendChild\(\$nameIdPolicy\);'
-    replace: '//$root->appendChild($nameIdPolicy) ;'
+#- name: Fixing SAML (removing nameIdPolicy)
+#  replace:
+#    dest: "{{ project_source_new_code_path }}/vendor/simplesamlphp/saml2/src/SAML2/AuthnRequest.php"
+#    regexp: '\$root->appendChild\(\$nameIdPolicy\);'
+#    replace: '//$root->appendChild($nameIdPolicy) ;'
 
-- name: Fixing SAML (replacing saml2-acs.php)
-  replace:
-    dest: "{{ project_source_new_code_path }}/vendor/simplesamlphp/saml2/src/SAML2/HTTPPost.php"
-    regexp: '\$msgStr = base64_encode\(\$msgStr\);'
-    replace: '
-        if (0 === stripos($_SERVER["REQUEST_URI"], "/crm")){
-                $msgStr = str_replace(".gov/simple",".gov/crm/simple", $msgStr);
-        }
-        $msgStr = base64_encode(str_replace("simplesaml/module.php/saml/sp/saml2-acs.php/max","auth/acs",$msgStr));'
+#- name: Fixing SAML (replacing saml2-acs.php)
+#  replace:
+#    dest: "{{ project_source_new_code_path }}/vendor/simplesamlphp/saml2/src/SAML2/HTTPPost.php"
+#    regexp: '\$msgStr = base64_encode\(\$msgStr\);'
+#    replace: '
+#        if (0 === stripos($_SERVER["REQUEST_URI"], "/crm")){
+#                $msgStr = str_replace(".gov/simple",".gov/crm/simple", $msgStr);
+#        }
+#        $msgStr = base64_encode(str_replace("simplesaml/module.php/saml/sp/saml2-acs.php/max","auth/acs",$msgStr));'
+
+- name: Configure environment variables for CRM
+  file:
+    dest: "{{ project_source_new_code_path }}/application/config/.env"
+    content: |
+      CODEIGNITER_ADMINS={{ crm_codeigniter_pre_approved_admins | join(',') }}
+      CRM_COOKIE_SECURE={{ crm_cookie_secure }}
+      CRM_ENCRYPTION_KEY={{ crm_encryption_key }}
+      CRM_URL={{ crm_url }}
+      DB_HOST={{ crm_db_host }}
+      DB_NAME={{ crm_db_name }}
+      DB_PASSWORD={{ crm_db_password }}
+      DB_USER={{ crm_db_username }}
+      SAML2_ADMIN_PASSWORD={{ crm_saml2_admin_password }}
+      SAML2_COOKIE_SECURE={{ crm_cookie_secure }}
+      SAML2_DEBUG={{ crm_saml2_debug }}
+      SAML2_IDP_URL={{ crm_saml2_idp_url }}
+      SAML2_SP_CERTIFICATE_PATH={{ crm_saml2_sp_certificate_path }}
+      SAML2_SP_PRIVATE_KEY_PATH={{ crm_saml2_sp_private_key_path }}
+      SAML2_TRUSTED_DOMAINS={{ crm_saml2_trusted_domains | join(',') }}
+    owner: www-data
+    group: www-data
+    mode: "0640"
 
 - name: Symlink current dir with new code
   file:
