@@ -23,6 +23,7 @@ codeigniter_pre_approved_admins: "{{ vault_codeigniter_pre_approved_admins }}"
 env_content_protocol: https
 cookie_secure_only: 'TRUE'
 
+crm_app_instance: test
 crm_db_host: "{{ env_db_host }}"
 crm_db_username: "{{ env_db_user }}"
 crm_db_password: "{{ env_db_pass }}"

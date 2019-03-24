@@ -64,6 +64,8 @@
   file:
     dest: "{{ project_source_new_code_path }}/application/config/.env"
     content: |
+      APP_ENV=production
+      APP_INSTANCE={{ crm_app_instance }}
       CODEIGNITER_ADMINS={{ crm_codeigniter_pre_approved_admins | join(',') }}
       CRM_COOKIE_SECURE={{ crm_cookie_secure }}
       CRM_ENCRYPTION_KEY={{ crm_encryption_key }}

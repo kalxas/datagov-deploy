@@ -21,6 +21,7 @@ codeigniter_pre_approved_admins: "{{ vault_codeigniter_pre_approved_admins }}"
 env_content_protocol: https
 cookie_secure_only: 'TRUE'
 
+crm_app_instance: production
 crm_codeigniter_pre_approved_admins: "{{ codeigniter_pre_approved_admins }}"
 crm_cookie_secure: 'TRUE'
 crm_db_host: "{{ env_db_host }}"
