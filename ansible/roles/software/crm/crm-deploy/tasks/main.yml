@@ -28,10 +28,10 @@
 # Composer does not support umask, so we use shell to ensure that permissions
 # are world readable.
 - name: Composer install CRM
-  shell:
-    command: |
-      umask 022
-      composer install --ansi --no-dev --no-interaction --optimize-autoloader --no-scripts
+  shell: |
+    umask 022
+    composer install --ansi --no-dev --no-interaction --optimize-autoloader --no-scripts
+  args:
     chdir: "{{ project_source_new_code_path }}"
     creates: "{{ project_source_new_code_path }}/vendor"
   environment:
