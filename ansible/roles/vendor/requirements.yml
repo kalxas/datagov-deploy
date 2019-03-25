@@ -36,6 +36,9 @@
 - src: 'https://github.com/GSA/datagov-deploy-apache2'
   name: gsa.datagov-deploy-apache2
   version: ssl-certificate
+- src: 'https://github.com/GSA/datagov-deploy-php'
+  name: gsa.datagov-deploy-php
+  version: v1.0.0
 - src: 'https://github.com/GSA/datagov-deploy-redis'
   version: master
   name: gsa.datagov-deploy-redis
