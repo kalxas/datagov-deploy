@@ -8,6 +8,9 @@
 - name: make sure packages are installed
   action: apt pkg={{ common_os_packages }} state=present
 
+- name: be sure ntpd is running and enabled
+  service: name=ntpd state=started enabled=yes
+
 # Upgrade python to 2.7.10
 # TODO This should be removed, use something like pyenv to manage python
 # installs and included in a python role
