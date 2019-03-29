@@ -47,7 +47,10 @@ jobs:
           command: |
             . venv/bin/activate
             TEST_TARGETS=$(make circleci-glob | circleci tests split)
-            make ${TEST_TARGETS}
+            make ${TEST_TARGETS} | tee /tmp/ansible.log
+
+      - store_artifacts:
+            path: /tmp/ansible.log
 
 
 workflows:
