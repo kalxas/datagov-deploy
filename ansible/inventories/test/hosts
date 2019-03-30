@@ -19,6 +19,8 @@ static-web1t.datagov.us
 datagov-jump1t.datagov.us
 
 [solr]
+
+[solr4]
 datagovsolr1t.datagov.us
 datagovsolr2t.datagov.us
 datagovsolrm1t.datagov.us

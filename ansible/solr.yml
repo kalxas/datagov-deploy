@@ -1,6 +1,9 @@
 ---
 
 - name: Install Solr
-  hosts: all
+  hosts: solr
   roles:
-  - role: software/ckan/solr
+    - role:geerlingguy.java
+      java_packages:
+        - openjdk-8-jdk
+    - role: gsa.datagov-deploy-solr

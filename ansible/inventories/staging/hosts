@@ -14,6 +14,8 @@ datagov-jump1d.dev-ocsit.bsp.gsa.gov
 [kibana]
 
 [solr]
+
+[solr4]
 tempdatagovsolrm1d.dev-ocsit.bsp.gsa.gov
 datagovsolr[1:2]d.dev-ocsit.bsp.gsa.gov
 

@@ -2,14 +2,11 @@
 - name: Install CKAN Stack
   hosts: catalog-web:catalog-harvester
   serial: 1
-  vars:
-      app_type: catalog
-
   ## tags used:
   ## built-in: always
-  ## frontend, harvester, db, db-install, db-setup, db-init, solr, pycsw
+  ## frontend, harvester, db, db-install, db-setup, db-init, pycsw
   ## redis, fgdc2iso, cron
-  ## sample usage: ansible-playbook ansibe/catalog.yml --tags "harvester" --skip-tags "solr,apache"
+  ## sample usage: ansible-playbook ansibe/catalog.yml --tags "harvester" --skip-tags "apache"
   roles:
     - {role: software/common/tls, tags: [frontend, tls]}
     - {role: software/ckan/common, tags: ['frontend', 'harvester']}
@@ -18,7 +15,6 @@
     - role: gsa.datagov-deploy-postgresql
       tags: ['frontend', 'db']
       when: datagov_enable_postgresql_role is defined
-    - {role: software/ckan/solr, tags: ['frontend', 'harvester', 'solr']}
     - {role: software/catalog/ckan-app, tags: ['frontend', 'harvester', 'deploy']}
     - {role: software/catalog/ckan-db-setup, tags: ['frontend', 'harvester', 'db', 'db-setup']}
     - {role: software/catalog/ckan-db-init, tags: ['frontend', 'harvester', 'db', 'db-init']}
