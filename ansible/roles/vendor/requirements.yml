@@ -13,6 +13,7 @@
 - src: geerlingguy.php-mysql
 - src: sbaerlocher.wp-cli
 - src: geerlingguy.java
+  version: "1.9.5"
 - src: elastic.elasticsearch
 - src: geerlingguy.pip
 - src: ANXS.apt
