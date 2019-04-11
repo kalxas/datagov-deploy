@@ -28,7 +28,7 @@ datagov-jump2d.dev-ocsit.bsp.gsa.gov
 
 [solr]
 datagov-solrm1d.dev-ocsit.bsp.gsa.gov
-datagov-solr[1:2]d.dev-ocsit.bsp.gsa.gov
+datagov-solr[1:2]d.dev-ocsit.bsp.gsa.gov is_solr_replica=true
 
 [solr4]
 tempdatagovsolrm1d.dev-ocsit.bsp.gsa.gov
