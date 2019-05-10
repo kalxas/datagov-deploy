@@ -24,9 +24,6 @@ Included in this Repository:
 See our [Roadmap](docs/roadmap.md).
 
 
-## Provision Infrastructure
-Moved to [datagov-infrastructure-live](https://github.com/gsa/datagov-infrastructure-live)
-
 ## Requirements for Software Provisioning
 - Ansible > 1.10
 - SSH access (via keypair) to remote instances
@@ -291,3 +288,10 @@ Re-run the playbook from a particular step.
     $ ANSIBLE_EXTRA_FLAGS='--start-at-task="software/ckan/apache : make sure postgresql packages are installed"' bundle exec kitchen converge catalog
 
 Refer to [kitchen](https://kitchen.ci/) commands for more information.
+
+
+## Resources
+
+Sandbox environments used for testing are provisioned from
+[datagov-infrastructure-live](https://github.com/gsa/datagov-infrastructure-live).
+
