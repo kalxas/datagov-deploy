@@ -27,7 +27,6 @@
 - name: Installing required trusty packages
   apt:
     name:
-      - mariadb-client-5.5
       - mariadb-client
       - php-zip
       - nginx-extras

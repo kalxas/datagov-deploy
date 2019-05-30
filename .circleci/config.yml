@@ -34,7 +34,7 @@ jobs:
           name: Setup ansible-galaxy
           command: |
             . venv/bin/activate
-            make update-vendor-force      
+            make update-vendor-force
       - run:
           name: Run tests
           command: |
