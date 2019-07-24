@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "21fdd3aca3571bdb74baad6d3711fc2342e532dae7e2469e7c854bb63e0260cf"
+            "sha256": "a7df2f6d448bb13ddaaadd75db6063cb038a199fcc9d279b1b5b387ca3feea19"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -18,10 +18,10 @@
     "default": {
         "ansible": {
             "hashes": [
-                "sha256:588e4d85ec21cddf959a66cbe62bbfcff6236a1cd44b1264b14a19d34b8dffdf"
+                "sha256:d1e2941087e7778df34af14d2271d16f17ce2dbf03f01043162fb11a0a2708cc"
             ],
             "index": "pypi",
-            "version": "==2.6.18"
+            "version": "==2.7.12"
         },
         "asn1crypto": {
             "hashes": [
@@ -217,10 +217,10 @@
     "develop": {
         "ansible": {
             "hashes": [
-                "sha256:588e4d85ec21cddf959a66cbe62bbfcff6236a1cd44b1264b14a19d34b8dffdf"
+                "sha256:d1e2941087e7778df34af14d2271d16f17ce2dbf03f01043162fb11a0a2708cc"
             ],
             "index": "pypi",
-            "version": "==2.6.18"
+            "version": "==2.7.12"
         },
         "ansible-lint": {
             "hashes": [
@@ -599,10 +599,10 @@
         },
         "pyparsing": {
             "hashes": [
-                "sha256:530d8bf8cc93a34019d08142593cf4d78a05c890da8cf87ffa3120af53772238",
-                "sha256:f78e99616b6f1a4745c0580e170251ef1bbafc0d0513e270c4bd281bf29d2800"
+                "sha256:1873c03321fc118f4e9746baf201ff990ceb915f433f23b395f5580d1840cb2a",
+                "sha256:9b6323ef4ab914af344ba97510e966d64ba91055d6b9afa6b30799340e89cc03"
             ],
-            "version": "==2.4.1"
+            "version": "==2.4.0"
         },
         "pytest": {
             "hashes": [
