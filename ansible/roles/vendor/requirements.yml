@@ -8,6 +8,8 @@
   version: v2.0.0
 - name: ANXS.build-essential
   version: v2.0.0
+- name: avanov.pyenv
+  version: 1.1.0
 # TODO this is no longer supported, switch to upstream https://github.com/telus/ansible-upstart
 - name: dwcramer.upstart
   version: 0.1.0
