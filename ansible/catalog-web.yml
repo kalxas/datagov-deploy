@@ -58,7 +58,11 @@
       tags:
         - apache2
 
-    - role: software/ckan/catalog/pycsw-app
+    - role: gsa.datagov-deploy-python-app
+      python_app_user: pycsw
+      python_app_git_repo: https://github.com/GSA/pycsw
+      python_app_version: datagov/pin-dependencies
+      python_app_requirements_txt: requirements-datagov.txt
       tags:
         - pycsw
 
