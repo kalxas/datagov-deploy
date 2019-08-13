@@ -59,7 +59,7 @@
   version: v1.1.0
 - name: gsa.datagov-deploy-python-app
   src: https://github.com/GSA/datagov-deploy-python-app
-  version: master
+  version: supervisor-conf
 - name: gsa.datagov-deploy-redis
   src: https://github.com/GSA/datagov-deploy-redis
   version: v1.0.0
