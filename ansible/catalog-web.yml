@@ -63,6 +63,12 @@
       python_app_git_repo: https://github.com/GSA/pycsw
       python_app_version: datagov/pin-dependencies
       python_app_requirements_txt: requirements-datagov.txt
+      python_app_os_packages:
+        - libgeos-dev
+      python_app_supervisor_programs:
+        - pycsw
+        - pycsw-all
+      python_app_supervisor_conf_file: "{{ playbook_dir }}/files/pycsw/etc_supervisor_conf.d_pycsw.conf"
       tags:
         - pycsw
 
