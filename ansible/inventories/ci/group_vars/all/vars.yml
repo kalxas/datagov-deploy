@@ -64,6 +64,7 @@ default_tls_host_certificate: |-
   -----END CERTIFICATE-----
 
 
+jenkins_admin_password: "{{ vault_jenkins_admin_password }}"
 jenkins_hostname: jenkins1tf.internal.ci.datagov.us
 jenkins_tls_key: "{{ vault_jenkins_tls_key }}"
 jenkins_tls_cert: |
