@@ -102,6 +102,7 @@ jenkins_tls_cert: |
   tZR5O+m3zP2oUaoiMP0SbxaI/IjlIIhpmDA7ixjKjvewoKtd3Aab8L61o2WZxmIs
   n00mcY+HqnIWpl6uTgqCcexzzNwVa4xJJwF5
   -----END CERTIFICATE-----
+jenkins_url: https://ci.ci.datagov.us
 
 
 jumpbox_operators: "{{ vault_jumpbox_operators }}"
