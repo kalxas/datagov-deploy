@@ -54,7 +54,7 @@
   version: v2.2.2
 - name: gsa.datagov-deploy-jenkins
   src: https://github.com/adborden/datagov-deploy-jenkins
-  version: master
+  version: datagov-deploy
 - name: gsa.datagov-deploy-jumpbox
   src: https://github.com/GSA/datagov-deploy-jumpbox
   version: v1.1.1
