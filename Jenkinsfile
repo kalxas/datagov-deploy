@@ -1,6 +1,13 @@
 pipeline {
   agent any
   stages {
+    stage('docker-build') {
+      steps {
+        ansiColor('xterm') {
+          sh 'docker build -t datagov/datagov-deploy .'
+        }
+      }
+    }
     stage('build') {
       environment {
         PIPENV_VENV_IN_PROJECT = "1"
