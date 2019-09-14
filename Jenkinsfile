@@ -28,5 +28,16 @@ pipeline {
         }
       }
     }
+    stage('deploy-develop') {
+      when { anyOf { branch 'feature/jenkinsfile' } }
+      environment {
+        ANSIBLE_VAULT_FILE = credentials('ansible-vault-secret')
+      }
+      steps {
+        ansiColor('xterm') {
+          sh 'docker run --rm datagov/datagov-deploy:latest pipenv run ansible-playbook --vault-password-file=$ANSIBLE_VAULT_FILE --inventory inventories/ci site.yml'
+        }
+      }
+    }
   }
 }
