@@ -16,6 +16,9 @@ RUN apk add \
 # Copy ansible and dependency files
 COPY Pipfile Pipfile.lock ansible/ /app/
 
+# Work-around to avoid hardcoding the ansible-secret.txt path
+RUN rm /app/ansible.cfg
+
 # Install python dependencies and ansible role dependencies
 WORKDIR /app
 RUN pip install pipenv && pipenv sync

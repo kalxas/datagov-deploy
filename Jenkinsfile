@@ -24,7 +24,7 @@ pipeline {
       }
       steps {
         ansiColor('xterm') {
-          sh 'docker run --rm datagov/datagov-deploy:latest pipenv run ansible-playbook --vault-password-file=$ANSIBLE_VAULT_FILE --inventory ansible/inventories/ci --syntax-check ansible/site.yml'
+          sh 'docker run --rm datagov/datagov-deploy:latest pipenv run ansible-playbook --vault-password-file=$ANSIBLE_VAULT_FILE --inventory inventories/ci --syntax-check site.yml'
         }
       }
     }
