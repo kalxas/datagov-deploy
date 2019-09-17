@@ -1,6 +1,6 @@
 ---
 - name: Provision Inventory databases
-  hosts: inventory-web,!v2
+  hosts: inventory-web
   pre_tasks:
     # Database initialization should be delegated to the jumpbox, however
     # jumpbox does not have access to the application databases (firewall/security
@@ -52,7 +52,7 @@
 
 
 - name: Provisioning Inventory CKAN Stack
-  hosts: inventory-web,!v2
+  hosts: inventory-web
   serial: 1
   vars:
     app_type: inventory
@@ -65,14 +65,14 @@
     - {role: software/ckan/saml2, tags: ['saml2']}
 
 - name: NewRelic
-  hosts: inventory-web,!v2
+  hosts: inventory-web
   vars:
     newrelic_app_name: inventory
   roles:
     - monitoring/newrelic/python-agent-ansible
 
 - name: Smoke test inventory
-  hosts: inventory-web,!v2
+  hosts: inventory-web
   tasks:
     - name: flush handlers
       meta: flush_handlers
