@@ -15,7 +15,11 @@ Below are the tasks that will drive the onboarding process.
   - Daily sync
   - Sprint planning
   - Retro
-- [ ] Add new team member to email lists
+- [ ] Add team member to Google Drive
+  - [Data.gov](https://drive.google.com/drive/folders/0AMRwhrSyJ5R4Uk9PVA)
+  - [CKAN Mutli](https://drive.google.com/drive/folders/0ALb0g1S27SJPUk9PVA)
+  - [DevSecOps](https://drive.google.com/drive/folders/1Ac1dUmzTLTsDv8A8TSyLzrXo1a7hm4NF)
+- [ ] Add team member to email lists
   - [Data.gov support list](https://groups.google.com/a/gsa.gov/forum/#!forum/datagov)
   - [Data.gov team list](https://groups.google.com/a/gsa.gov/forum/#!forum/datagovhelp)
   - [Inventory help list](https://groups.google.com/a/gsa.gov/forum/#!forum/inventory-help)
@@ -58,6 +62,6 @@ For new Project Management Office team members, follow these additional steps:
 - [ ] Read through the [required reading list](https://github.com/GSA/datagov-deploy/wiki/Onboarding-Offboarding#reading-list)
 - [ ] [Request access](https://docs.google.com/forms/d/e/1FAIpQLSetStmwqrbMWDz_WIlh1trjhP0PFCjKXHzshsJveYmtIvlG2Q/viewform) to Data.gov systems; select “Catalog Admin” for the system, and “Data.gov team member” for justification
 - [ ] Add yourself for [AWS sandbox access](https://github.com/GSA/datagov-infrastructure-live/tree/master/iam#new-users)
-- [ ] Add yourself for [jumpbox access](https://github.com/GSA/datagov-deploy/blob/develop/ansible/group_vars/all/vault.yml)
+- [ ] Follow the [ansible-vault instructions](https://github.com/GSA/datagov-deploy#editing-vault-secrets) to add your public SSH key to the [jumpbox vault](https://github.com/GSA/datagov-deploy/blob/develop/ansible/group_vars/all/vault.yml)
 - [ ] Join the international [CKAN Government Working Group](https://docs.google.com/document/d/1d04ZmvSCjb3zhsIZW01wSkoRSzIiLyWen5Z8iwfzhIU/edit)
 - [ ] Join [Open Data](https://digital.gov/communities/open-data/) community list
