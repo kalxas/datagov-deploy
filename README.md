@@ -297,15 +297,20 @@ If you have multiple scenarios, you can specify them individually.
 We use [Kitchen](https://kitchen.ci/) for testing playbooks, although we are
 moving suites to molecule.
 
+Ensure any required Ansible roles are availabile locally.
+
+    $ make update-vendor-force
+
+
 Run a single suite.
 
     $ cd ansible
-    $ bundle exec kitchen test catalog
+    $ bundle exec kitchen test [catalog|dashboard]
 
 Log into the instance to debug.
 
     $ cd ansible
-    $ bundle exec kitchen login catalog
+    $ bundle exec kitchen login [catalog|dashboard]
 
 Re-run the playbook from a particular step.
 
